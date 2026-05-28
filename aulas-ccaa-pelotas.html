@@ -1,0 +1,1336 @@
+<style>
+:root {
+  --blue-deep: #0F2D5F;
+  --blue: #1565C0;
+  --blue-mid: #1976D2;
+  --red: #DC2626;
+  --red-deep: #B91C1C;
+  --live: #16A34A;
+  --live-soft: #DCFCE7;
+  --warn: #D97706;
+  --warn-soft: #FEF3C7;
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --surface2: #F8FAFC;
+  --text: #0A1628;
+  --text-mute: #4A5568;
+  --text-dim: #8896A7;
+  --border: #E2E8F0;
+  --border-mid: #CBD5E1;
+  --shadow-xs: 0 1px 2px rgba(15,45,95,0.05);
+  --shadow-sm: 0 2px 8px rgba(15,45,95,0.06), 0 1px 2px rgba(15,45,95,0.04);
+  --shadow-md: 0 4px 16px rgba(15,45,95,0.10), 0 2px 4px rgba(15,45,95,0.04);
+  --shadow-lg: 0 24px 48px rgba(15,45,95,0.16), 0 8px 16px rgba(15,45,95,0.08);
+  --r: 14px;
+  --r-sm: 10px;
+  --r-xs: 7px;
+  --fs: 1;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body {
+  font-family:'Manrope',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  min-height:100vh;
+  font-size:calc(16px * var(--fs));
+  -webkit-font-smoothing:antialiased;
+}
+body.high-contrast {
+  --text:#000; --text-mute:#111; --border:#000; --border-mid:#000;
+}
+
+/* ── APP WRAPPER ── */
+.app {
+  max-width:920px;
+  margin:0 auto;
+  padding:0 16px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  position:sticky; top:0; z-index:50;
+  background:rgba(240,244,248,0.94);
+  backdrop-filter:saturate(180%) blur(16px);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  padding:14px 16px 12px;
+  margin:0 -16px 20px;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 var(--border),0 4px 16px rgba(15,45,95,0.04);
+}
+
+.brand-row {
+  display:flex; align-items:center;
+  justify-content:space-between; gap:12px;
+  margin-bottom:12px;
+}
+
+.brand {
+  display:flex; align-items:center; gap:14px;
+}
+
+.brand-logo {
+  height:40px;
+  width:80px;
+  object-fit:contain;
+  object-position:center;
+  flex-shrink:0;
+  border-radius:6px;
+}
+
+.brand-text {}
+
+.brand-text h1 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:17px; font-weight:800;
+  letter-spacing:-0.025em;
+  color:var(--blue-deep);
+  line-height:1.1;
+}
+
+.brand-text p {
+  font-size:11px; color:var(--text-dim);
+  font-weight:600; margin-top:3px;
+  letter-spacing:0.01em;
+}
+
+.a11y-toggle { display:flex; gap:6px; }
+
+.a11y-btn {
+  width:34px; height:34px;
+  border-radius:8px;
+  border:1.5px solid var(--border-mid);
+  background:var(--surface);
+  color:var(--text-mute);
+  font-size:13px; font-weight:800;
+  cursor:pointer;
+  display:grid; place-items:center;
+  transition:all 0.15s;
+  font-family:'Bricolage Grotesque',sans-serif;
+  box-shadow:var(--shadow-xs);
+}
+
+.a11y-btn:hover, .a11y-btn.active {
+  border-color:var(--blue); color:var(--blue);
+  background:rgba(21,101,192,0.06);
+}
+
+.now-info {
+  font-size:11px; color:var(--text-dim);
+  font-weight:600; letter-spacing:0.02em;
+  margin-bottom:10px;
+  display:flex; align-items:center; gap:6px;
+}
+
+.now-pulse {
+  width:6px; height:6px;
+  background:var(--live); border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.4; transform:scale(.85); }
+}
+
+/* ── SEARCH ── */
+.search { position:relative; }
+
+.search input {
+  width:100%;
+  padding:13px 16px 13px 46px;
+  font-family:inherit; font-size:15px; font-weight:500;
+  background:var(--surface);
+  border:1.5px solid var(--border-mid);
+  border-radius:var(--r-sm);
+  color:var(--text); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+  box-shadow:var(--shadow-xs);
+}
+
+.search input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(21,101,192,0.12);
+}
+
+.search input::placeholder { color:var(--text-dim); font-weight:500; }
+
+.search-icon {
+  position:absolute; left:15px; top:50%;
+  transform:translateY(-50%);
+  color:var(--text-dim); pointer-events:none;
+}
+
+/* ── FILTERS ── */
+.filters {
+  display:flex; gap:6px; margin-top:10px;
+  overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+  padding-bottom:2px;
+}
+.filters::-webkit-scrollbar { display:none; }
+
+.filter-btn {
+  flex-shrink:0; padding:6px 14px;
+  background:var(--surface);
+  border:1.5px solid var(--border-mid);
+  border-radius:20px; font-family:inherit;
+  font-size:12px; font-weight:700; color:var(--text-mute);
+  cursor:pointer; transition:all .15s;
+  box-shadow:var(--shadow-xs); white-space:nowrap;
+}
+
+.filter-btn.active {
+  background:var(--blue-deep); color:#fff; border-color:var(--blue-deep);
+  box-shadow:0 2px 8px rgba(15,45,95,0.2);
+}
+
+.filter-btn:not(.active):hover {
+  border-color:var(--blue); color:var(--blue);
+  background:rgba(21,101,192,0.04);
+}
+
+/* ── BANNER ÚLTIMA TURMA ── */
+.last-turma {
+  display:none; align-items:center;
+  justify-content:space-between; gap:12px;
+  background:linear-gradient(135deg,#0F2D5F 0%,#1565C0 100%);
+  color:#fff; border-radius:var(--r);
+  padding:16px 18px; margin-bottom:20px;
+  box-shadow:0 4px 20px rgba(15,45,95,0.25);
+  animation:fadeUp .4s ease both;
+  position:relative; overflow:hidden;
+}
+
+.last-turma::before {
+  content:''; position:absolute;
+  top:-30px; right:-30px;
+  width:120px; height:120px;
+  background:rgba(255,255,255,0.06);
+  border-radius:50%;
+}
+
+.last-turma.show { display:flex; }
+
+.last-turma-info { min-width:0; position:relative; z-index:1; }
+
+.last-turma-label {
+  font-size:10px; font-weight:700; opacity:.8;
+  letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:3px;
+}
+
+.last-turma-name {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:20px; font-weight:800;
+  letter-spacing:-0.02em; line-height:1.1;
+}
+
+.last-turma-actions {
+  display:flex; align-items:center; gap:8px;
+  position:relative; z-index:1; flex-shrink:0;
+}
+
+.last-turma-btn {
+  background:#fff; color:var(--blue-deep);
+  border:none; border-radius:8px;
+  padding:10px 18px; font-family:inherit;
+  font-size:13px; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; gap:6px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+  transition:transform .12s, box-shadow .12s;
+}
+
+.last-turma-btn:active { transform:scale(.97); }
+.last-turma-btn svg { width:14px; height:14px; }
+
+.last-turma-dismiss {
+  background:rgba(255,255,255,.15);
+  border:1.5px solid rgba(255,255,255,.25);
+  color:rgba(255,255,255,.9); width:32px; height:32px;
+  border-radius:8px; font-size:16px; cursor:pointer;
+  display:grid; place-items:center; transition:background .15s;
+}
+.last-turma-dismiss:hover { background:rgba(255,255,255,.25); }
+
+/* ── SEÇÃO AGORA ── */
+.agora-wrap {
+  background:linear-gradient(135deg,rgba(22,163,74,.06) 0%,rgba(21,101,192,.04) 100%);
+  border:1.5px solid rgba(22,163,74,.2);
+  border-radius:var(--r);
+  padding:18px 18px 16px;
+  margin-bottom:28px;
+  animation:fadeUp .4s ease both;
+}
+
+.agora-title {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:12px; font-weight:800;
+  letter-spacing:.08em; text-transform:uppercase;
+  color:var(--live); margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+
+.agora-empty {
+  font-size:13px; color:var(--text-mute);
+  font-weight:500; text-align:center; padding:8px 0;
+}
+
+.agora-empty strong { color:var(--text); font-weight:700; }
+
+/* ── CURSO SECTION ── */
+.curso-section {
+  margin-bottom:32px;
+  animation:fadeUp .4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.curso-header {
+  display:flex; align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px; padding:0 4px;
+}
+
+.curso-title {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:12px; font-weight:800;
+  letter-spacing:.08em; text-transform:uppercase;
+  color:var(--blue-deep);
+  display:flex; align-items:center; gap:8px;
+}
+
+.curso-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--red);
+}
+
+.curso-count {
+  font-size:11px; color:var(--text-dim); font-weight:700;
+  background:var(--surface);
+  padding:2px 8px; border-radius:20px;
+  border:1px solid var(--border);
+}
+
+/* ── TURMA LIST: 1 col mobile, 2 col desktop ── */
+.turma-list {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+
+@media(min-width:640px) {
+  .turma-list {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* ── TURMA CARD ── */
+.turma {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  padding:16px 16px 14px;
+  display:flex; align-items:flex-start;
+  justify-content:space-between; gap:12px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .15s ease, border-color .15s, box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer; position:relative; overflow:hidden;
+}
+
+.turma::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:3px;
+  background:transparent;
+  transition:background .2s;
+}
+
+.turma.is-live {
+  border-color:var(--live);
+  box-shadow:0 0 0 3px rgba(22,163,74,.1),var(--shadow-sm);
+}
+
+.turma.is-live::before { background:var(--live); }
+
+.turma:active { transform:scale(.985); }
+
+.turma:hover {
+  border-color:var(--blue-mid);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-1px);
+}
+
+.turma.is-live:hover { border-color:var(--live); }
+
+.turma-info { flex:1; min-width:0; }
+
+.turma-name {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:16px; font-weight:800;
+  letter-spacing:-0.02em; color:var(--text);
+  margin-bottom:4px; line-height:1.2;
+}
+
+.turma-teacher {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:12px; font-weight:700;
+  color:var(--blue); margin-bottom:4px;
+}
+
+.turma-teacher-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--blue); flex-shrink:0;
+}
+
+.turma-time {
+  font-size:12px; color:var(--text-mute);
+  font-weight:600; font-variant-numeric:tabular-nums;
+}
+
+.turma-status {
+  font-size:10px; font-weight:800;
+  letter-spacing:.05em; text-transform:uppercase;
+  margin-top:8px;
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 8px; border-radius:5px;
+}
+
+.status-live {
+  background:var(--live-soft); color:var(--live);
+}
+
+.status-live::before {
+  content:''; width:6px; height:6px;
+  background:var(--live); border-radius:50%;
+  animation:pulse 1.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+
+.status-soon { background:var(--warn-soft); color:var(--warn); }
+.status-scheduled { background:rgba(74,85,104,.08); color:var(--text-mute); }
+
+.turma-cta {
+  flex-shrink:0; margin-top:2px;
+  background:var(--blue-deep); color:#fff;
+  border:none; border-radius:var(--r-xs);
+  padding:10px 14px; font-family:inherit;
+  font-size:12px; font-weight:800;
+  letter-spacing:.02em;
+  display:flex; align-items:center; gap:5px;
+  cursor:pointer; transition:all .15s;
+  box-shadow:0 2px 6px rgba(15,45,95,0.2);
+  align-self:flex-start;
+}
+
+.turma.is-live .turma-cta { background:var(--live); }
+.turma-cta:hover { filter:brightness(1.1); transform:scale(1.03); }
+.turma-cta svg { width:13px; height:13px; }
+
+/* ── HELP ── */
+.help {
+  margin-top:32px; padding:22px 20px;
+  background:var(--surface); border:1.5px solid var(--border);
+  border-radius:var(--r); text-align:center;
+  box-shadow:var(--shadow-sm);
+}
+
+.help h3 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:15px; font-weight:800;
+  color:var(--blue-deep); margin-bottom:6px;
+}
+
+.help p { font-size:13px; color:var(--text-mute); margin-bottom:14px; }
+
+.help-btn {
+  display:inline-flex; align-items:center; gap:7px;
+  background:#25D366; color:#fff;
+  text-decoration:none; padding:11px 20px;
+  border-radius:9px; font-weight:700; font-size:13px;
+  box-shadow:0 2px 8px rgba(37,211,102,.3);
+  transition:opacity .15s, transform .12s;
+}
+
+.help-btn:hover { opacity:.92; transform:translateY(-1px); }
+
+.install-hint {
+  margin-top:12px; font-size:11px;
+  color:var(--text-dim); font-weight:500; line-height:1.6;
+}
+
+/* ── EMPTY ── */
+.empty {
+  text-align:center; padding:56px 20px;
+  color:var(--text-mute);
+}
+
+.empty h3 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:18px; color:var(--text); margin-bottom:6px;
+}
+
+.empty p { font-size:14px; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align:center; margin-top:32px;
+  font-size:11px; color:var(--text-dim);
+  font-weight:600; line-height:1.8; letter-spacing:.01em;
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  position:fixed; inset:0;
+  background:rgba(10,22,40,.6);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  display:none; align-items:flex-end;
+  justify-content:center; z-index:100;
+  padding:16px; animation:fadeBg .2s ease;
+}
+
+@keyframes fadeBg { from { opacity:0; } to { opacity:1; } }
+.modal-backdrop.is-open { display:flex; }
+
+.modal {
+  background:var(--surface);
+  border-radius:20px 20px 0 0;
+  width:100%; max-width:500px;
+  padding:8px 0 0;
+  box-shadow:var(--shadow-lg);
+  animation:slideUp .28s cubic-bezier(.2,.9,.3,1);
+  overflow:hidden;
+}
+
+.modal-handle {
+  width:36px; height:4px;
+  background:var(--border-mid);
+  border-radius:2px; margin:0 auto 20px;
+}
+
+.modal-inner {
+  padding:0 22px 22px;
+}
+
+@keyframes slideUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
+
+@media(min-width:540px) {
+  .modal-backdrop { align-items:center; }
+  .modal {
+    border-radius:20px;
+    animation:slideCenter .25s cubic-bezier(.2,.9,.3,1);
+  }
+  .modal-handle { display:none; }
+  .modal-inner { padding:24px 24px 22px; }
+  @keyframes slideCenter {
+    from { transform:translateY(16px) scale(.97); opacity:0; }
+    to { transform:translateY(0) scale(1); opacity:1; }
+  }
+}
+
+.modal-status {
+  font-size:11px; font-weight:800;
+  letter-spacing:.05em; text-transform:uppercase;
+  padding:4px 9px; border-radius:6px;
+  display:inline-flex; align-items:center; gap:5px;
+}
+
+.modal h2 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:24px; font-weight:800;
+  letter-spacing:-0.025em; color:var(--text);
+  line-height:1.1; margin-top:10px; margin-bottom:4px;
+}
+
+.modal-teacher {
+  font-size:13px; color:var(--blue);
+  font-weight:700; margin-bottom:3px;
+}
+
+.modal-time {
+  font-size:13px; color:var(--text-mute);
+  font-weight:600; margin-bottom:18px;
+}
+
+.modal-warning {
+  background:var(--warn-soft);
+  border-left:3px solid var(--warn);
+  padding:12px 14px; border-radius:8px;
+  font-size:13px; color:#78350F;
+  font-weight:500; margin-bottom:16px;
+  line-height:1.5;
+}
+
+.modal-warning strong { font-weight:700; }
+
+.name-field { margin-bottom:18px; }
+
+.name-field label {
+  display:block; font-size:12px;
+  font-weight:700; color:var(--text-mute);
+  margin-bottom:7px; letter-spacing:.01em;
+}
+
+.name-field input {
+  width:100%; padding:13px 14px;
+  font-family:inherit; font-size:15px; font-weight:500;
+  background:var(--surface2); border:1.5px solid var(--border-mid);
+  border-radius:10px; color:var(--text); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+
+.name-field input:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(21,101,192,.12);
+}
+
+.name-saved {
+  display:flex; align-items:center;
+  justify-content:space-between;
+  background:var(--surface2); border-radius:10px;
+  padding:11px 14px; margin-bottom:18px;
+  font-size:13px; color:var(--text-mute); font-weight:500;
+  border:1.5px solid var(--border);
+}
+
+.name-saved strong { color:var(--text); font-weight:700; }
+
+.name-edit {
+  background:transparent; border:none;
+  color:var(--blue); font-family:inherit;
+  font-size:12px; font-weight:700; cursor:pointer;
+}
+
+.modal-actions { display:flex; gap:10px; }
+
+.btn {
+  flex:1; padding:14px 16px;
+  border-radius:11px; font-family:inherit;
+  font-size:14px; font-weight:700;
+  border:none; cursor:pointer; transition:all .15s;
+}
+
+.btn-cancel {
+  background:var(--surface2); color:var(--text-mute);
+  border:1.5px solid var(--border-mid);
+}
+
+.btn-cancel:hover { border-color:var(--text-mute); color:var(--text); }
+.btn-confirm { background:var(--blue-deep); color:#fff; box-shadow:0 2px 8px rgba(15,45,95,.2); }
+.btn-confirm.is-live { background:var(--live); box-shadow:0 2px 8px rgba(22,163,74,.25); }
+.btn-confirm.is-warn { background:var(--warn); }
+.btn-confirm:hover { filter:brightness(1.08); transform:translateY(-1px); }
+
+/* ── DESKTOP refinements ── */
+@media(min-width:640px) {
+  .app { padding:0 24px 80px; }
+  .header { margin:0 -24px 24px; padding-left:24px; padding-right:24px; }
+  .brand-logo { height:44px; width:88px; }
+  .brand-text h1 { font-size:19px; }
+  .turma-name { font-size:17px; }
+  .agora-wrap { padding:22px 22px 18px; }
+}
+
+@media(min-width:920px) {
+  .app { padding:0 32px 80px; }
+  .header { margin:0 -32px 28px; padding-left:32px; padding-right:32px; }
+}
+
+/* ── LAYOUT DE AÇÕES DO CARD (dois botões empilhados) ── */
+.turma { align-items: flex-start; }
+
+.turma-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* ── BOTÃO COPIAR LINK (mesmo formato do Entrar, sempre azul) ── */
+.turma-copy {
+  flex-shrink:0;
+  background: var(--blue-deep);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-xs);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all .15s;
+  box-shadow: 0 2px 6px rgba(15,45,95,0.2);
+  white-space: nowrap;
+}
+
+.turma-copy:hover:not(.disabled) {
+  filter: brightness(1.1);
+  transform: scale(1.03);
+}
+
+.turma-copy svg { width:13px; height:13px; }
+
+.turma-copy.disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── SEPARADOR ENTRE AGORA E LISTA ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 24px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── UPGRADES VISUAIS MODERNOS ── */
+
+/* Cards com hover lift */
+.turma {
+  transition: transform 0.18s cubic-bezier(.25,.8,.25,1),
+              border-color 0.15s,
+              box-shadow 0.18s cubic-bezier(.25,.8,.25,1);
+}
+
+.turma:hover {
+  transform: translateY(-2px);
+  border-color: var(--ccaa-blue);
+  box-shadow: 0 8px 24px rgba(15, 45, 95, 0.12), 0 2px 6px rgba(15, 45, 95, 0.06);
+}
+
+.turma:active { transform: scale(0.985) translateY(0); }
+
+/* Teacher com ícone */
+.turma-teacher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ccaa-blue);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
+/* Seção AGORA com fundo sutil */
+.agora-section {
+  background: linear-gradient(135deg,
+    rgba(30,91,184,0.04) 0%,
+    rgba(30,91,184,0.02) 100%);
+  border: 1px solid rgba(30,91,184,0.1);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+/* Ocultar separador e seção AGORA quando estiver vazia */
+.agora-section:empty { display: none; }
+.agora-section:empty + .section-divider { display: none; }
+
+/* Filtros com shadow no ativo */
+.filter-btn.active {
+  box-shadow: 0 2px 8px rgba(15,45,95,0.2);
+}
+
+/* Status live mais expressivo */
+.status-live {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+</style>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand-row">
+      <div class="brand">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="CCAA" />
+        <div class="brand-text">
+          <h1>CCAA Pelotas</h1>
+          <p>Aulas online &middot; Quadro de horários</p>
+        </div>
+      </div>
+      <div class="a11y-toggle">
+        <button class="a11y-btn" id="fontBtn" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>
+        <button class="a11y-btn" id="contrastBtn" title="Alto contraste" aria-label="Alto contraste">◑</button>
+      </div>
+    </div>
+    <div class="now-info" id="nowInfo"></div>
+    <div class="search">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+      </svg>
+      <input type="text" id="search" placeholder="Buscar turma, professor ou horário..." autocomplete="off">
+    </div>
+    <div class="filters" id="filters"></div>
+  </header>
+
+  <div class="last-turma" id="lastTurma">
+    <div class="last-turma-info">
+      <div class="last-turma-label">Sua turma</div>
+      <div class="last-turma-name" id="lastTurmaName"></div>
+    </div>
+    <div class="last-turma-actions">
+      <button class="last-turma-btn" id="lastTurmaBtn">
+        Entrar agora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <button class="last-turma-dismiss" id="lastTurmaDismiss" aria-label="Ocultar">×</button>
+    </div>
+  </div>
+
+  <section id="agoraSection"></section>
+
+  <div class="section-divider" id="sectionDivider">
+    <span>Todas as turmas</span>
+  </div>
+
+  <main id="content"></main>
+
+  <div class="help">
+    <h3>Não achou sua turma?</h3>
+    <p>Chame a recepção no WhatsApp que a gente te ajuda</p>
+    <a class="help-btn" href="https://wa.me/555330251919" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.1-.5-.2z"/><path d="M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 11.9-5.4 11.9-12 0-3.2-1.2-6.2-3.4-8.4zM12 21.8c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.5-1.5-5.3 0-5.5 4.5-9.9 9.9-9.9 2.7 0 5.1 1 7 2.9s2.9 4.4 2.9 7c.1 5.6-4.3 9.9-9.8 9.9z"/></svg>
+      Falar com a recepção
+    </a>
+    <div class="install-hint">Dica: no celular, toque em compartilhar e "Adicionar à tela de início" para ter o atalho das aulas sempre à mão</div>
+  </div>
+
+  <div class="footer">
+    CCAA Pelotas &nbsp;·&nbsp; É assim que se fala<br>
+    Semestre 2026/1 &nbsp;·&nbsp; Links verificados em: <span id="lastCheck"></span>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-inner">
+      <span class="modal-status" id="modalStatus"></span>
+      <h2 id="modalTurma"></h2>
+      <div class="modal-teacher" id="modalTeacher"></div>
+      <p class="modal-time" id="modalTime"></p>
+      <div class="modal-warning" id="modalWarning"></div>
+      <div class="name-field" id="nameField">
+        <label for="nameInput">Seu nome (o professor vai te identificar ao entrar)</label>
+        <input type="text" id="nameInput" placeholder="Ex: João Silva" autocomplete="name">
+      </div>
+      <div class="name-saved" id="nameSaved">
+        <span>Entrando como <strong id="nameSavedValue"></strong></span>
+        <button class="name-edit" id="nameEditBtn">Trocar</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" id="btnCancel">Cancelar</button>
+        <button class="btn btn-confirm" id="btnConfirm">Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// =============================================================
+// CONFIGURAÇÃO GERAL
+// =============================================================
+const CONFIG = {
+  whatsappRecepcao: '555330251919',   // 55 + DDD + número, sem espaços
+  janelaAntes: 10,                     // minutos antes do início pra liberar entrada
+  janelaAgora: 90,                     // minutos pra considerar na seção "Logo mais"
+  ultimaVerificacao: '25/05/2026'      // data da última conferência dos links
+};
+
+// =============================================================
+// TURMAS DO 2026/1
+// Dias: 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+// teacher: preencher amanhã com o nome do professor de cada turma
+// linkHost: (opcional) link de host pro professor iniciar a sala como anfitrião
+// =============================================================
+const TURMAS = [
+  {
+    curso: 'Baby Class',
+    turmas: [
+      { nome: 'Baby Class 1.1', horario: 'Seg e Qua · 11h00 às 11h45', dias: [1,3], inicio: '11:00', fim: '11:45', teacher: 'Laura Santana', nivel: '', sala: '', link: 'https://zoom.us/j/98271466153?pwd=3lvv5PjmZ0OS13YRFmPo9lLVqm1mT0.1', linkHost: '' },
+      { nome: 'Baby Class 5.1', horario: 'Ter e Qui · 11h00 às 11h45', dias: [2,4], inicio: '11:00', fim: '11:45', teacher: 'Maria Falchi', nivel: '', sala: '', link: 'https://zoom.us/j/94796490501?pwd=JY1yqwqbKuNKGG69YE94ggaroXtrZ3.1', linkHost: '' },
+    ]
+  },
+  {
+    curso: 'Kids Course',
+    turmas: [
+      { nome: 'Kids Course 1.1', horario: 'Seg e Qua · 11h00 às 12h00', dias: [1,3], inicio: '11:00', fim: '12:00', teacher: 'Maria Falchi', nivel: '', sala: '', link: 'https://zoom.us/j/96590393092?pwd=sgifOLWjMB7QuLaLXG53LdbxbOqsbZ.1', linkHost: '' },
+      { nome: 'Kids Course 3.1', horario: 'Seg e Qua · 18h15 às 19h15', dias: [1,3], inicio: '18:15', fim: '19:15', teacher: 'Valquíria Rodrigues', nivel: '', sala: '', link: 'https://zoom.us/j/99933951561?pwd=uZHrgxQizzqhuXhmLbWvwmObKOBxpi.1', linkHost: '' },
+      { nome: 'Kids Course 5.1', horario: 'Seg e Qua · 18h15 às 19h15', dias: [1,3], inicio: '18:15', fim: '19:15', teacher: 'Lays Pereira', nivel: '', sala: '', link: 'https://zoom.us/j/97134530222?pwd=k8Xabw7xVgmaFXXL3UbqQ5KH1doYr4.1', linkHost: '' },
+      { nome: 'Kids Course 5.2', horario: 'Ter e Qui · 10h45 às 11h45', dias: [2,4], inicio: '10:45', fim: '11:45', teacher: 'Bruna Souza', nivel: '', sala: '', link: 'https://zoom.us/j/93154416137?pwd=AtDN6Y4kYw7lY9fu3S1eNkrbH54M3.1', linkHost: '' },
+      { nome: 'Kids Course 5.3', horario: 'Ter e Qui · 18h15 às 19h15', dias: [2,4], inicio: '18:15', fim: '19:15', teacher: 'Lays Pereira', nivel: '', sala: '', link: 'https://zoom.us/j/93422035800?pwd=eiB4JLGVYm9YCeKo0Er2aX7beBSrRJ.1', linkHost: '' },
+      { nome: 'Kids Course 7.1', horario: 'Seg e Qua · 09h30 às 10h30', dias: [1,3], inicio: '09:30', fim: '10:30', teacher: 'Maria Falchi', nivel: '', sala: '', link: 'https://zoom.us/j/94072506051?pwd=8UZQaDnCZDLSTy2alDYRWPQh3yAkaL.1', linkHost: '' },
+      { nome: 'Kids Course 7.2', horario: 'Seg e Qua · 18h15 às 19h15', dias: [1,3], inicio: '18:15', fim: '19:15', teacher: 'Laura Santana', nivel: '', sala: '', link: 'https://us04web.zoom.us/j/76368186839?pwd=S92JqqDnwoWrTqqXaOUrzLrbG67emG.1', linkHost: '' },
+      { nome: 'Kids Course 7.3', horario: 'Ter e Qui · 10h45 às 11h45', dias: [2,4], inicio: '10:45', fim: '11:45', teacher: 'Giovani Atencio', nivel: '', sala: '', link: 'https://zoom.us/j/95444031540?pwd=ilKbCWrzwoCov0DWBvW1E2akkHKg2C.1', linkHost: '' },
+    ]
+  },
+  {
+    curso: 'Preteen Course',
+    turmas: [
+      { nome: 'Preteen Course 1.1', horario: 'Seg e Qua · 10h00 às 11h15', dias: [1,3], inicio: '10:00', fim: '11:15', teacher: 'Marcos Petersen', nivel: '', sala: '', link: 'https://zoom.us/j/94756819152?pwd=nJ6n2YtS16db7ekwtnKcnozpHzNdAc.1', linkHost: '' },
+      { nome: 'Preteen Course 1.2', horario: 'Seg e Qua · 14h00 às 15h15', dias: [1,3], inicio: '14:00', fim: '15:15', teacher: 'Marcos Petersen', nivel: '', sala: '', link: 'https://zoom.us/j/93490872957?pwd=Eg4go8swT3UwGva2lLBa0PeLaC1Kkf.1', linkHost: '' },
+      { nome: 'Preteen Course 1.3', horario: 'Terça · 14h00 às 16h45', dias: [2], inicio: '14:00', fim: '16:45', teacher: 'Laura Santana', nivel: '', sala: '', link: 'https://zoom.us/j/92375212053?pwd=tZU8xUfHlB8SsGxe7AYX1YbWnKJbR8.1', linkHost: '' },
+      { nome: 'Preteen Course 1.4', horario: 'Quinta · 09h00 às 11h45', dias: [4], inicio: '09:00', fim: '11:45', teacher: 'Lays Pereira', nivel: '', sala: '', link: 'https://zoom.us/j/93563682452?pwd=NlkhxzsDBTBD2QL2h1uNXqMXzvc3Ju.1', linkHost: '' },
+    ]
+  },
+  {
+    curso: 'Teen · English Course',
+    turmas: [
+      { nome: 'Teen 1.1', horario: 'Seg e Qua · 10h30 às 11h45', dias: [1,3], inicio: '10:30', fim: '11:45', teacher: 'Elizabett Reis', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_TEEN1_1', linkHost: '' },
+      { nome: 'Teen 1.2', horario: 'Seg e Qua · 14h00 às 15h15', dias: [1,3], inicio: '14:00', fim: '15:15', teacher: 'Lays Pereira', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_TEEN1_2', linkHost: '' },
+      { nome: 'Teen 1.3', horario: 'Ter e Qui · 14h00 às 15h15', dias: [2,4], inicio: '14:00', fim: '15:15', teacher: 'Giovani Atencio', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_TEEN1_3', linkHost: '' },
+      { nome: 'Teen 1.4', horario: 'Terça · 14h00 às 16h45', dias: [2], inicio: '14:00', fim: '16:45', teacher: 'Tania Nicolette', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_TEEN1_4', linkHost: '' },
+      { nome: 'Teen 2.1', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Lays Pereira', nivel: 'Básico', sala: 'Sala 11', link: 'https://zoom.us/j/COLE_LINK_TEEN2_1', linkHost: '' },
+      { nome: 'Teen 3.1', horario: 'Seg e Qua · 14h00 às 15h15', dias: [1,3], inicio: '14:00', fim: '15:15', teacher: 'Eduarda Bilhalva', nivel: 'Básico', sala: 'Sala 3', link: 'https://zoom.us/j/COLE_LINK_TEEN3_1', linkHost: '' },
+      { nome: 'Teen 3.2', horario: 'Seg e Qua · 14h00 às 15h15', dias: [1,3], inicio: '14:00', fim: '15:15', teacher: 'Giovani Atencio', nivel: 'Básico', sala: 'Sala 2', link: 'https://zoom.us/j/COLE_LINK_TEEN3_2', linkHost: '' },
+      { nome: 'Teen 3.3', horario: 'Seg e Qua · 18h15 às 19h30', dias: [1,3], inicio: '18:15', fim: '19:30', teacher: 'Giovani Atencio', nivel: 'Básico', sala: 'Sala 14', link: 'https://zoom.us/j/COLE_LINK_TEEN3_3', linkHost: '' },
+      { nome: 'Teen 3.5', horario: 'Quarta · 14h00 às 16h45', dias: [3], inicio: '14:00', fim: '16:45', teacher: 'Amanda H. Bica', nivel: 'Básico', sala: 'Sala 14', link: 'https://zoom.us/j/COLE_LINK_TEEN3_5', linkHost: '' },
+      { nome: 'Teen 3.6', horario: 'Ter e Qui · 14h00 às 15h15', dias: [2,4], inicio: '14:00', fim: '15:15', teacher: 'Marcos Petersen', nivel: 'Básico', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_LINK_TEEN3_6', linkHost: '' },
+      { nome: 'Teen 3.7', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Valquíria Rodrigues', nivel: 'Básico', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_LINK_TEEN3_7', linkHost: '' },
+    ]
+  },
+  {
+    curso: 'Adult · English Course',
+    turmas: [
+      { nome: 'Adult 1.1', horario: 'Seg e Qua · 19h00 às 20h15', dias: [1,3], inicio: '19:00', fim: '20:15', teacher: 'Igor Reyes', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_ADULT1_1', linkHost: '' },
+      { nome: 'Adult 1.2', horario: 'Terça · 09h00 às 11h45', dias: [2], inicio: '09:00', fim: '11:45', teacher: 'Valquíria Rodrigues', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_ADULT1_2', linkHost: '' },
+      { nome: 'Adult 1.3', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Lays Pereira', nivel: 'Básico', sala: '', link: 'https://zoom.us/j/COLE_LINK_ADULT1_3', linkHost: '' },
+      { nome: 'Adult 2.1', horario: 'Terça · 09h00 às 11h45', dias: [2], inicio: '09:00', fim: '11:45', teacher: 'Elizabeti Reis', nivel: 'Básico', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_LINK_ADULT2_1', linkHost: '' },
+      { nome: 'Adult 2.2', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Marcos Petersen', nivel: 'Básico', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_LINK_ADULT2_2', linkHost: '' },
+      { nome: 'Adult 3.1', horario: 'Ter e Qui · 19h00 às 20h15', dias: [2,4], inicio: '19:00', fim: '20:15', teacher: 'Igor Reyes', nivel: 'Básico', sala: 'Sala 12', link: 'https://zoom.us/j/COLE_LINK_ADULT3_1', linkHost: '' },
+    ]
+  },
+  {
+    curso: 'English Course',
+    turmas: [
+      { nome: 'English Course 4.1', horario: 'Quarta · 14h00 às 16h15', dias: [3], inicio: '14:00', fim: '16:15', teacher: 'Tania Nicolette', nivel: 'Intermediário', sala: '', link: 'https://zoom.us/j/COLE_LINK_EC4_1', linkHost: '' },
+      { nome: 'English Course 4.2', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Eduarda Bilhalva', nivel: 'Intermediário', sala: '', link: 'https://zoom.us/j/COLE_LINK_EC4_2', linkHost: '' },
+      { nome: 'English Course 4.3', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Valquíria Rodrigues', nivel: 'Intermediário', sala: '', link: 'https://zoom.us/j/COLE_LINK_EC4_3', linkHost: '' },
+      { nome: 'English Course 5.1', horario: 'Seg e Qua · 14h00 às 15h15', dias: [1,3], inicio: '14:00', fim: '15:15', teacher: 'Roberto Duval', nivel: 'Intermediário', sala: 'Sala 8', link: 'https://zoom.us/j/COLE_PH_EC5_1', linkHost: '' },
+      { nome: 'English Course 5.2', horario: 'Seg e Qua · 18h15 às 19h30', dias: [1,3], inicio: '18:15', fim: '19:30', teacher: 'Tania Nicolette', nivel: 'Intermediário', sala: 'Sala 4', link: 'https://zoom.us/j/COLE_PH_EC5_2', linkHost: '' },
+      { nome: 'English Course 5.3', horario: 'Ter e Qui · 19h30 às 20h45', dias: [2,4], inicio: '19:30', fim: '20:45', teacher: 'Roberto Duval', nivel: 'Intermediário', sala: 'Sala 8', link: 'https://zoom.us/j/COLE_PH_EC5_3', linkHost: '' },
+      { nome: 'English Course 5.4', horario: 'Quarta · 14h00 às 16h15', dias: [3], inicio: '14:00', fim: '16:15', teacher: 'Elizabeti Reis', nivel: 'Intermediário', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_PH_EC5_4', linkHost: '' },
+      { nome: 'English Course 5.5', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Tania Nicolette', nivel: 'Intermediário', sala: 'Sala 4', link: 'https://zoom.us/j/COLE_PH_EC5_5', linkHost: '' },
+      { nome: 'English Course 6.1', horario: 'Terça · 14h00 às 16h45', dias: [2], inicio: '14:00', fim: '16:45', teacher: 'Elizabeti Reis', nivel: 'Intermediário', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_PH_EC6_1', linkHost: '' },
+      { nome: 'English Course 6.2', horario: 'Ter e Qui · 19h00 às 20h15', dias: [2,4], inicio: '19:00', fim: '20:15', teacher: 'Marcos Petersen', nivel: 'Intermediário', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_PH_EC6_2', linkHost: '' },
+      { nome: 'English Course 6.3', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Laura Santana', nivel: 'Intermediário', sala: 'Sala 3', link: 'https://zoom.us/j/COLE_PH_EC6_3', linkHost: '' },
+      { nome: 'English Course 7.1', horario: 'Segunda · 14h00 às 16h45', dias: [1], inicio: '14:00', fim: '16:45', teacher: 'Elizabeti Reis', nivel: 'Avançado', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_PH_EC7_1', linkHost: '' },
+      { nome: 'English Course 7.2', horario: 'Ter e Qui · 15h30 às 16h45', dias: [2,4], inicio: '15:30', fim: '16:45', teacher: 'Marcos Petersen', nivel: 'Avançado', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_PH_EC7_2', linkHost: '' },
+      { nome: 'English Course 7.3', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Marcos Petersen', nivel: 'Avançado', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_PH_EC7_3', linkHost: '' },
+      { nome: 'English Course 7.4', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Giovani Atencio', nivel: 'Avançado', sala: 'Sala 14', link: 'https://zoom.us/j/COLE_PH_EC7_4', linkHost: '' },
+      { nome: 'English Course 8.1', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Amanda H. Bica', nivel: 'Avançado', sala: 'Sala 13', link: 'https://zoom.us/j/COLE_PH_EC8_1', linkHost: '' },
+      { nome: 'English Course 9.1', horario: 'Seg e Qua · 18h15 às 19h30', dias: [1,3], inicio: '18:15', fim: '19:30', teacher: 'Roberto Duval', nivel: 'Avançado', sala: 'Sala 8', link: 'https://zoom.us/j/COLE_PH_EC9_1', linkHost: '' },
+      { nome: 'English Course 9.2', horario: 'Seg e Ter · 17h00 às 18h15', dias: [1,2], inicio: '17:00', fim: '18:15', teacher: 'Elizabeti Reis', nivel: 'Avançado', sala: 'Sala 1', link: 'https://zoom.us/j/COLE_PH_EC9_2', linkHost: '' },
+      { nome: 'English Course 9.3', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Giovani Atencio', nivel: 'Avançado', sala: 'Sala 2', link: 'https://zoom.us/j/COLE_PH_EC9_3', linkHost: '' },
+      { nome: 'English Course VIP 9.1', horario: 'Ter e Qui · 18h00 às 19h00', dias: [2,4], inicio: '18:00', fim: '19:00', teacher: 'Roberto Duval', nivel: 'Avançado', sala: '', link: 'https://zoom.us/j/COLE_PH_ECVIP9_1', linkHost: '' },
+      { nome: 'English Course 10.1', horario: 'Seg e Qua · 18h15 às 19h30', dias: [1,3], inicio: '18:15', fim: '19:30', teacher: 'Marcos Petersen', nivel: 'Pós-avançado', sala: 'Sala 10', link: 'https://zoom.us/j/COLE_PH_EC10_1', linkHost: '' },
+      { nome: 'English Course 10.2', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Roberto Duval', nivel: 'Pós-avançado', sala: 'Sala 8', link: 'https://zoom.us/j/COLE_PH_EC10_2', linkHost: '' },
+      { nome: 'English Course 11.1', horario: 'Sexta · 14h00 às 16h45', dias: [5], inicio: '14:00', fim: '16:45', teacher: 'Igor Reyes', nivel: 'Pós-avançado', sala: 'Sala 12', link: 'https://zoom.us/j/COLE_PH_EC11_1', linkHost: '' },
+      { nome: 'English Course 11.2', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Roberto Duval', nivel: 'Pós-avançado', sala: 'Sala 8', link: 'https://zoom.us/j/COLE_PH_EC11_2', linkHost: '' },
+      { nome: 'English Course 11.3', horario: 'Sábado · 08h45 às 11h30', dias: [6], inicio: '08:45', fim: '11:30', teacher: 'Igor Reyes', nivel: 'Pós-avançado', sala: 'Sala 12', link: 'https://zoom.us/j/COLE_PH_EC11_3', linkHost: '' },
+    ]
+  },
+];
+
+// =============================================================
+// ARMAZENAMENTO LOCAL (memória de turma + nome) com fallback seguro
+// =============================================================
+const Store = {
+  get(k) { try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch(e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch(e) {} }
+};
+
+const KEY_TURMA = 'ccaa_ultima_turma';
+const KEY_NOME = 'ccaa_nome';
+
+// =============================================================
+// STATUS POR HORÁRIO
+// =============================================================
+const DIAS_NOME = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+function toMin(hhmm) { const [h,m] = hhmm.split(':').map(Number); return h*60+m; }
+
+function getStatus(turma, agora = new Date()) {
+  const diaHoje = agora.getDay();
+  const minAgora = agora.getHours()*60 + agora.getMinutes();
+  const ini = toMin(turma.inicio), fim = toMin(turma.fim);
+
+  if (turma.dias.includes(diaHoje)) {
+    if (minAgora >= ini && minAgora <= fim) return { tipo:'live', label:'Ao vivo agora', minAte:0 };
+    if (minAgora >= ini - CONFIG.janelaAntes && minAgora < ini) return { tipo:'soon', label:`Começa em ${ini-minAgora} min`, minAte: ini-minAgora };
+    if (minAgora < ini) return { tipo:'scheduled', label:`Hoje às ${turma.inicio.replace(':','h')}`, minAte: ini-minAgora };
+  }
+  return { tipo:'scheduled', label:`${proximoDia(turma, agora)} às ${turma.inicio.replace(':','h')}`, minAte: 9999 };
+}
+
+function proximoDia(turma, agora) {
+  const d0 = agora.getDay();
+  for (let i=1;i<=7;i++){ const d=(d0+i)%7; if(turma.dias.includes(d)) return i===1?'Amanhã':DIAS_NOME[d]; }
+  return DIAS_NOME[turma.dias[0]];
+}
+
+// Achata todas as turmas com índice pra referência
+function todasTurmas() {
+  const arr = [];
+  TURMAS.forEach((g, gi) => g.turmas.forEach((t, ti) => arr.push({ ...t, curso: g.curso, idx: `${gi}-${ti}` })));
+  return arr;
+}
+
+function getTurmaByIdx(idx) {
+  const [g,t] = idx.split('-').map(Number);
+  const grupo = TURMAS[g];
+  return grupo ? { grupo, turma: grupo.turmas[t] } : null;
+}
+
+// =============================================================
+// MONTAR LINK COM NOME (best effort no Zoom)
+// =============================================================
+function montarLink(turma) {
+  const nome = Store.get(KEY_NOME);
+  if (!nome) return turma.link;
+  const sep = turma.link.includes('?') ? '&' : '?';
+  return turma.link + sep + 'uname=' + encodeURIComponent(nome);
+}
+
+// =============================================================
+// ELEMENTOS
+// =============================================================
+const content = document.getElementById('content');
+const agoraSection = document.getElementById('agoraSection');
+const searchInput = document.getElementById('search');
+const filtersEl = document.getElementById('filters');
+const nowInfo = document.getElementById('nowInfo');
+const lastCheck = document.getElementById('lastCheck');
+const lastTurmaEl = document.getElementById('lastTurma');
+const lastTurmaName = document.getElementById('lastTurmaName');
+
+let cursoFiltro = 'todos';
+
+function normaliza(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+// =============================================================
+// SEÇÃO AGORA (tela padrão: o que importa primeiro)
+// =============================================================
+function renderAgora() {
+  // Só mostra a seção Agora quando não há busca nem filtro ativo
+  if (searchInput.value.trim() || cursoFiltro !== 'todos') { agoraSection.innerHTML = ''; return; }
+
+  const todas = todasTurmas().map(t => ({ ...t, status: getStatus(t) }));
+  const live = todas.filter(t => t.status.tipo === 'live');
+  const logo = todas.filter(t => t.status.tipo === 'soon' || (t.status.tipo === 'scheduled' && t.status.minAte <= CONFIG.janelaAgora))
+                    .sort((a,b) => a.status.minAte - b.status.minAte);
+
+  let html = `<div class="agora-title"><span class="now-pulse"></span>Agora</div>`;
+
+  if (live.length === 0 && logo.length === 0) {
+    html += `<div class="agora-empty">Nenhuma aula acontecendo agora. <strong>Busque sua turma abaixo</strong> pra entrar quando começar</div>`;
+  } else {
+    const destaques = [...live, ...logo].slice(0, 4);
+    html += `<div class="turma-list">` + destaques.map(t => cardHTML(t, t.status)).join('') + `</div>`;
+  }
+  agoraSection.innerHTML = html;
+  bindCards(agoraSection);
+}
+
+// =============================================================
+// CARD HTML (reutilizado em Agora e na lista)
+// =============================================================
+function cardHTML(t, status) {
+  const isLive = status.tipo === 'live';
+  const semLink = !t.link || t.link.includes('COLE_LINK');
+  return `
+    <div class="turma ${isLive ? 'is-live' : ''}" data-idx="${t.idx}">
+      <div class="turma-info">
+        <div class="turma-name">${t.nome}</div>
+        ${t.teacher ? `<div class="turma-teacher"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> ${t.teacher}</div>` : ''}
+        <div class="turma-time">${t.horario}</div>
+        <div class="turma-status status-${status.tipo}">${status.label}</div>
+      </div>
+      <div class="turma-actions">
+        <button class="turma-cta" data-idx="${t.idx}">
+          Entrar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <button class="turma-copy ${semLink ? 'disabled' : ''}" data-link="${t.link}" data-idx="${t.idx}" title="${semLink ? 'Link ainda não configurado' : 'Copiar link Zoom'}">
+          Copiar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>`;
+}
+
+// =============================================================
+// LISTA COMPLETA POR CURSO
+// =============================================================
+function renderTurmas() {
+  const f = normaliza(searchInput.value.trim());
+  content.innerHTML = '';
+  let total = 0;
+
+  TURMAS.forEach((grupo, gi) => {
+    if (cursoFiltro !== 'todos' && cursoFiltro !== grupo.curso) return;
+    const filtradas = grupo.turmas
+      .map((t, ti) => ({ ...t, curso: grupo.curso, idx: `${gi}-${ti}` }))
+      .filter(t => !f || normaliza(`${grupo.curso} ${t.nome} ${t.horario} ${t.teacher}`).includes(f));
+    if (!filtradas.length) return;
+    total += filtradas.length;
+
+    const sec = document.createElement('section');
+    sec.className = 'curso-section';
+    sec.innerHTML = `
+      <div class="curso-header">
+        <h2 class="curso-title"><span class="curso-dot"></span>${grupo.curso}</h2>
+        <span class="curso-count">${filtradas.length} turma${filtradas.length>1?'s':''}</span>
+      </div>
+      <div class="turma-list">${filtradas.map(t => cardHTML(t, getStatus(t))).join('')}</div>`;
+    content.appendChild(sec);
+  });
+
+  if (!total) {
+    content.innerHTML = `<div class="empty"><h3>Nenhuma turma encontrada</h3><p>Tente outro nome ou horário</p></div>`;
+  }
+  bindCards(content);
+}
+
+function bindCards(container) {
+  container.querySelectorAll('.turma').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.turma-copy')) return;
+      e.stopPropagation();
+      abrirModal(el.dataset.idx);
+    });
+  });
+  container.querySelectorAll('.turma-cta').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      abrirModal(el.dataset.idx);
+    });
+  });
+  container.querySelectorAll('.turma-copy:not(.disabled)').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const link = btn.dataset.link;
+      const mostrarCopiado = () => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = `Copiado! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        btn.style.background = '#0A2347';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2000);
+      };
+      navigator.clipboard.writeText(link).then(mostrarCopiado).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = link; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        mostrarCopiado();
+      });
+    });
+  });
+}
+
+// =============================================================
+// FILTROS
+// =============================================================
+function renderFilters() {
+  const ops = [{key:'todos', label:'Todos'}, ...TURMAS.map(g => ({ key:g.curso, label: g.curso.replace(' · English Course','').replace(' Course','') }))];
+  filtersEl.innerHTML = ops.map(o => `<button class="filter-btn ${cursoFiltro===o.key?'active':''}" data-curso="${o.key}">${o.label}</button>`).join('');
+  filtersEl.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {
+    cursoFiltro = b.dataset.curso; renderFilters(); renderAgora(); renderTurmas();
+  }));
+}
+
+// =============================================================
+// MODAL DE CONFIRMAÇÃO + NOME
+// =============================================================
+const modal = document.getElementById('modal');
+const modalStatus = document.getElementById('modalStatus');
+const modalTurma = document.getElementById('modalTurma');
+const modalTime = document.getElementById('modalTime');
+const modalWarning = document.getElementById('modalWarning');
+const nameField = document.getElementById('nameField');
+const nameInput = document.getElementById('nameInput');
+const nameSaved = document.getElementById('nameSaved');
+const nameSavedValue = document.getElementById('nameSavedValue');
+const nameEditBtn = document.getElementById('nameEditBtn');
+const btnCancel = document.getElementById('btnCancel');
+const btnConfirm = document.getElementById('btnConfirm');
+
+let turmaAtual = null;
+let idxAtual = null;
+
+function atualizarNomeUI() {
+  const nome = Store.get(KEY_NOME);
+  if (nome) {
+    nameSaved.style.display = 'flex';
+    nameField.style.display = 'none';
+    nameSavedValue.textContent = nome;
+  } else {
+    nameSaved.style.display = 'none';
+    nameField.style.display = 'block';
+  }
+}
+
+function abrirModal(idx) {
+  const ref = getTurmaByIdx(idx);
+  if (!ref) return;
+  turmaAtual = ref.turma;
+  idxAtual = idx;
+  const status = getStatus(ref.turma);
+
+  modalTurma.textContent = ref.turma.nome;
+  const mt = document.getElementById('modalTeacher');
+  if(mt) mt.textContent = ref.turma.teacher ? 'Teacher ' + ref.turma.teacher : '';
+  modalTime.textContent = (ref.turma.teacher ? `Teacher ${ref.turma.teacher} · ` : '') + ref.turma.horario;
+
+  modalStatus.className = `modal-status status-${status.tipo}`;
+  modalStatus.textContent = status.label;
+
+  btnConfirm.className = 'btn btn-confirm';
+  if (status.tipo === 'live') {
+    modalWarning.style.display = 'none';
+    btnConfirm.classList.add('is-live');
+    btnConfirm.textContent = 'Entrar na aula';
+  } else if (status.tipo === 'soon') {
+    modalWarning.style.display = 'block';
+    modalWarning.innerHTML = `<strong>A aula está pra começar.</strong> Você pode entrar e aguardar na sala`;
+    btnConfirm.textContent = 'Entrar agora';
+  } else {
+    modalWarning.style.display = 'block';
+    modalWarning.innerHTML = `<strong>Atenção:</strong> essa turma não está em aula agora. Próxima: <strong>${status.label}</strong>. Confira se é mesmo a sua turma antes de entrar`;
+    btnConfirm.classList.add('is-warn');
+    btnConfirm.textContent = 'Entrar mesmo assim';
+  }
+
+  atualizarNomeUI();
+  modal.classList.add('is-open');
+}
+
+function fecharModal() { modal.classList.remove('is-open'); turmaAtual = null; }
+
+function confirmarEntrada() {
+  if (!turmaAtual) return;
+  // Captura nome se foi digitado agora
+  if (nameField.style.display !== 'none') {
+    const v = nameInput.value.trim();
+    if (v) Store.set(KEY_NOME, v);
+  }
+  // Salva turma como última acessada
+  if (idxAtual) Store.set(KEY_TURMA, idxAtual);
+
+  window.open(montarLink(turmaAtual), '_blank', 'noopener');
+  fecharModal();
+  renderLastTurma();
+}
+
+nameEditBtn.addEventListener('click', () => {
+  Store.del(KEY_NOME);
+  nameInput.value = '';
+  atualizarNomeUI();
+  nameInput.focus();
+});
+
+btnCancel.addEventListener('click', fecharModal);
+btnConfirm.addEventListener('click', confirmarEntrada);
+modal.addEventListener('click', e => { if (e.target === modal) fecharModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) fecharModal(); });
+
+// =============================================================
+// BANNER ÚLTIMA TURMA
+// =============================================================
+function renderLastTurma() {
+  const idx = Store.get(KEY_TURMA);
+  if (!idx) { lastTurmaEl.classList.remove('show'); return; }
+  const ref = getTurmaByIdx(idx);
+  if (!ref) { lastTurmaEl.classList.remove('show'); return; }
+  lastTurmaName.textContent = ref.turma.nome;
+  lastTurmaEl.classList.add('show');
+  lastTurmaEl.dataset.idx = idx;
+}
+
+document.getElementById('lastTurmaBtn').addEventListener('click', () => {
+  const idx = lastTurmaEl.dataset.idx;
+  if (idx) abrirModal(idx);
+});
+document.getElementById('lastTurmaDismiss').addEventListener('click', () => {
+  lastTurmaEl.classList.remove('show');
+});
+
+// =============================================================
+// ACESSIBILIDADE (fonte + contraste) com memória
+// =============================================================
+const fontBtn = document.getElementById('fontBtn');
+const contrastBtn = document.getElementById('contrastBtn');
+let fontStep = parseFloat(Store.get('ccaa_font') || '1');
+
+function aplicarFonte() {
+  document.documentElement.style.setProperty('--fs-base', fontStep);
+  fontBtn.classList.toggle('active', fontStep > 1);
+}
+fontBtn.addEventListener('click', () => {
+  fontStep = fontStep >= 1.3 ? 1 : Math.round((fontStep + 0.15) * 100) / 100;
+  Store.set('ccaa_font', fontStep);
+  aplicarFonte();
+});
+
+if (Store.get('ccaa_contrast') === '1') document.body.classList.add('high-contrast');
+contrastBtn.classList.toggle('active', document.body.classList.contains('high-contrast'));
+contrastBtn.addEventListener('click', () => {
+  document.body.classList.toggle('high-contrast');
+  const on = document.body.classList.contains('high-contrast');
+  Store.set('ccaa_contrast', on ? '1' : '0');
+  contrastBtn.classList.toggle('active', on);
+});
+
+// =============================================================
+// RELÓGIO
+// =============================================================
+function atualizarRelogio() {
+  const a = new Date();
+  const h = String(a.getHours()).padStart(2,'0');
+  const m = String(a.getMinutes()).padStart(2,'0');
+  nowInfo.innerHTML = `<span class="now-pulse"></span>Agora · ${DIAS_NOME[a.getDay()]}, ${h}:${m}`;
+}
+
+// =============================================================
+// INIT
+// =============================================================
+searchInput.addEventListener('input', () => { renderAgora(); renderTurmas(); });
+lastCheck.textContent = CONFIG.ultimaVerificacao;
+aplicarFonte();
+atualizarRelogio();
+renderFilters();
+renderLastTurma();
+renderAgora();
+renderTurmas();
+
+setInterval(() => { atualizarRelogio(); renderAgora(); renderTurmas(); }, 60000);
+
+</script>
+</body>
+</html>
